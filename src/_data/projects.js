@@ -56,4 +56,12 @@ export default [
     description:
       "Readable, refactoring-proof Wicket tests. It finds components by type, wicket:id, model object or the row they sit in instead of string paths like \"orders:1:customer\", and acts and asserts on them through your own WicketTester.",
   },
+  {
+    name: "Shadwick",
+    group: "fullstack4j",
+    kicker: "Apache Wicket × shadcn/ui",
+    url: "https://shadwick.dev",
+    description:
+      "Good-looking UI, pure Wicket. Server-rendered components for Apache Wicket 11 inspired by shadcn/ui, with nine skins in light and dark, Lucide icons and nine languages. The CSS ships in the jar, so there is no Node or frontend build.",
+  },
 ];
