@@ -4,7 +4,7 @@ export default [
     name: "Wicket Oat",
     group: "fullstack4j",
     kicker: "Apache Wicket × Oat",
-    url: "https://danielbartl.github.io/wicket-oat/",
+    url: "https://wicket-oat.dev",
     description:
       "A modern, themeable component library for Apache Wicket. Built on the Oat CSS library, it wraps its semantic HTML, CSS and JS in idiomatic Wicket components and behaviors.",
   },
