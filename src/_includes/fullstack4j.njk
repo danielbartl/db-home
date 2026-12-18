@@ -1,5 +1,8 @@
-{#- The fullstack4j offering; text lives in src/_data/fullstack4j.js. Set `showSteps` before including to list the engagement steps. -#}
+{#- The fullstack4j offering; text lives in src/_data/fullstack4j.js. Set `showSteps` before including to list the engagement steps, `winter` for the winter board. -#}
 {%- set f = fullstack4j[lang or "en"] %}
+{%- set b = fullstack4j.winterBoard if winter else fullstack4j.board %}
+{#- the Ship button grows to the left with its label -#}
+{%- set bw = b.button.length * 5 + 14 %}
 <section class="wrap section offering-section" id="fullstack4j">
   <div class="section-head">
     <h2>{{ f.heading }}</h2>
@@ -17,18 +20,23 @@
         {%- endfor %}
       </ul>
       <div class="actions">
-        <a class="button primary" href="{{ site.fullstack4j }}" hreflang="en">{{ f.visit }}</a>
+        <a class="button primary" href="{{ site.fullstack4j }}/work-with-us.html" hreflang="en">{{ f.visit }}</a>
         <a class="button" href="/fullstack/" hreflang="en">{{ f.why }}</a>
       </div>
     </div>
 
-    {#- One vertical slice on an Event Modeling board: screen → command → event, then the next slice's view -#}
+    {#- An event connects two business components on the Event Modeling board. -#}
     <figure class="slice-board">
-      <svg viewBox="0 0 374 324" role="img" aria-label="{{ f.sliceAlt }}">
+      <svg viewBox="0 0 374 324" role="img" aria-label="{{ f.winterSliceAlt if winter else f.sliceAlt }}">
         <defs>
           <marker id="em-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" fill="currentColor"/>
           </marker>
+          {%- if winter %}
+          <symbol id="em-snow" viewBox="0 0 120 22" preserveAspectRatio="none">
+            <path d="M1 13C0 8 6 6 11 7 14 2 24 1 30 5 35 1 46 1 52 4 58 0 70 1 75 5 81 2 93 2 98 6 104 3 116 5 119 11 120 14 118 15 116 15 112 15 109 15 107 16 106 21 101 21 100 16 86 16 72 15 58 16 57 19 53 19 52 16 40 16 30 15 24 16 23 21 18 21 17 16 10 16 3 16 1 13Z"/>
+          </symbol>
+          {%- endif %}
         </defs>
 
         <line class="em-lane" x1="0" y1="106" x2="374" y2="106"/>
@@ -41,19 +49,22 @@
         <rect class="em-slice" x="80" y="22" width="128" height="298" rx="14"/>
 
         <rect class="em-wire" x="96" y="34" width="96" height="62" rx="6"/>
-        <text class="em-wire-title" x="104" y="49">Open orders</text>
+        {%- if winter %}<use class="em-snow" href="#em-snow" x="93" y="29" width="102" height="10"/>{% endif %}
+        <text class="em-wire-title" x="104" y="49">{{ b.screen }}</text>
         <rect class="em-wire-line" x="104" y="56" width="62" height="5" rx="2.5"/>
         <rect class="em-wire-line" x="104" y="65" width="48" height="5" rx="2.5"/>
-        <rect class="em-button" x="150" y="75" width="34" height="15" rx="7.5"/>
-        <text class="em-button-text" x="167" y="85.5" text-anchor="middle">Ship</text>
+        <rect class="em-button" x="{{ 184 - bw }}" y="75" width="{{ bw }}" height="15" rx="7.5"/>
+        <text class="em-button-text" x="{{ 184 - bw / 2 }}" y="85.5" text-anchor="middle">{{ b.button }}</text>
 
         <g transform="rotate(-2 144 160)">
           <rect class="em-note em-cmd" x="94" y="137" width="100" height="46" rx="3"/>
-          <text class="em-note-text" x="144" y="164" text-anchor="middle">ShipOrder</text>
+          {%- if winter %}<use class="em-snow" href="#em-snow" x="91" y="131" width="106" height="12"/>{% endif %}
+          <text class="em-note-text" x="144" y="164" text-anchor="middle">{{ b.command }}</text>
         </g>
         <g transform="rotate(1.5 144 268)">
           <rect class="em-note em-evt" x="94" y="245" width="100" height="46" rx="3"/>
-          <text class="em-note-text" x="144" y="272" text-anchor="middle">OrderShipped</text>
+          {%- if winter %}<use class="em-snow" href="#em-snow" x="91" y="239" width="106" height="12"/>{% endif %}
+          <text class="em-note-text" x="144" y="272" text-anchor="middle">{{ b.event }}</text>
         </g>
 
         <line class="em-arrow" x1="144" y1="96" x2="144" y2="132" marker-end="url(#em-arrow)"/>
@@ -61,21 +72,23 @@
 
         <g class="em-next">
           <rect class="em-wire" x="244" y="34" width="96" height="62" rx="6"/>
-          <text class="em-wire-title" x="252" y="49">Billing</text>
+          {%- if winter %}<use class="em-snow" href="#em-snow" x="241" y="29" width="102" height="10"/>{% endif %}
+          <text class="em-wire-title" x="252" y="49">{{ b.nextScreen }}</text>
           <rect class="em-wire-line" x="252" y="56" width="70" height="5" rx="2.5"/>
           <rect class="em-wire-line" x="252" y="65" width="56" height="5" rx="2.5"/>
           <rect class="em-wire-line" x="252" y="74" width="40" height="5" rx="2.5"/>
           <g transform="rotate(2 292 160)">
             <rect class="em-note em-view" x="242" y="137" width="100" height="46" rx="3"/>
-            <text class="em-note-text" x="292" y="164" text-anchor="middle">OrdersToBill</text>
+            {%- if winter %}<use class="em-snow" href="#em-snow" x="239" y="131" width="106" height="12"/>{% endif %}
+            <text class="em-note-text" x="292" y="164" text-anchor="middle">{{ b.view }}</text>
           </g>
           <path class="em-arrow" d="M196 266 C 250 266, 292 236, 292 188" marker-end="url(#em-arrow)"/>
           <line class="em-arrow" x1="292" y1="136" x2="292" y2="100" marker-end="url(#em-arrow)"/>
-          <text class="em-tag" x="292" y="300" text-anchor="middle">next slice</text>
+          <text class="em-tag" x="292" y="300" text-anchor="middle">next component</text>
         </g>
         </g>
       </svg>
-      <figcaption>{{ f.sliceCaption }}</figcaption>
+      <figcaption>{{ f.winterSliceCaption if winter else f.sliceCaption }}</figcaption>
     </figure>
   </div>
 

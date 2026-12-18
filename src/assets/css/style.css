@@ -834,6 +834,116 @@ p { text-wrap: pretty; }
 .not-found h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 2rem; }
 .not-found .lede { margin: 1rem auto 0; }
 
+/* ---------- Winter (home page, 1 Dec – 6 Jan, see src/_data/season.js) ---------- */
+.is-winter {
+  --snow-cap: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none'> <defs><linearGradient id='g' x2='0' y2='1'><stop offset='.45' stop-color='%23fff'/><stop offset='1' stop-color='%23dfe7f0'/></linearGradient></defs> <path fill='url(%23g)' d='M1 13C0 8 6 6 11 7 14 2 24 1 30 5 35 1 46 1 52 4 58 0 70 1 75 5 81 2 93 2 98 6 104 3 116 5 119 11 120 14 118 15 116 15 112 15 109 15 107 16 106 21 101 21 100 16 86 16 72 15 58 16 57 19 53 19 52 16 40 16 30 15 24 16 23 21 18 21 17 16 10 16 3 16 1 13Z'/></svg>");
+}
+
+/* String lights under the header */
+.is-winter .hero { position: relative; }
+.garland {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.garland::after,
+.garland span {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 120px 40px;
+}
+.garland::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'> <path d='M0 2Q60 22 120 2' fill='none' stroke='%237d766b' stroke-width='1.2'/><g transform='rotate(8 15 6.4)'><rect x='13' y='5.9' width='4' height='4.5' rx='1' fill='%235b554c'/><ellipse cx='15' cy='15.4' rx='3.6' ry='5.4' fill='%23f59f45'/><ellipse cx='13.8' cy='13.4' rx='1' ry='1.8' fill='%23fff' opacity='.55'/></g><g transform='rotate(-6 45 11.4)'><rect x='43' y='10.9' width='4' height='4.5' rx='1' fill='%235b554c'/><ellipse cx='45' cy='20.4' rx='3.6' ry='5.4' fill='%236db7ec'/><ellipse cx='43.8' cy='18.4' rx='1' ry='1.8' fill='%23fff' opacity='.55'/></g><g transform='rotate(5 75 11.4)'><rect x='73' y='10.9' width='4' height='4.5' rx='1' fill='%235b554c'/><ellipse cx='75' cy='20.4' rx='3.6' ry='5.4' fill='%2386cf75'/><ellipse cx='73.8' cy='18.4' rx='1' ry='1.8' fill='%23fff' opacity='.55'/></g><g transform='rotate(-8 105 6.4)'><rect x='103' y='5.9' width='4' height='4.5' rx='1' fill='%235b554c'/><ellipse cx='105' cy='15.4' rx='3.6' ry='5.4' fill='%23e8575a'/><ellipse cx='103.8' cy='13.4' rx='1' ry='1.8' fill='%23fff' opacity='.55'/></g></svg>"); }
+.garland span {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'> <filter id='b' x='-1' y='-1' width='3' height='3'><feGaussianBlur stdDeviation='4'/></filter> <g filter='url(%23b)' opacity='.85'><circle cx='15' cy='15.4' r='7' fill='%23f59f45'/><circle cx='75' cy='20.4' r='7' fill='%2386cf75'/></g></svg>");
+  opacity: 0.35;
+  animation: twinkle 2.6s ease-in-out infinite alternate;
+}
+.garland span + span {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'> <filter id='b' x='-1' y='-1' width='3' height='3'><feGaussianBlur stdDeviation='4'/></filter> <g filter='url(%23b)' opacity='.85'><circle cx='45' cy='20.4' r='7' fill='%236db7ec'/><circle cx='105' cy='15.4' r='7' fill='%23e8575a'/></g></svg>");
+  animation-duration: 3.3s;
+  animation-delay: -1.7s;
+}
+@keyframes twinkle { to { opacity: 1; } }
+
+/* Snow settled on the sticky notes */
+.is-winter .timeline .sticky,
+.is-winter .offering .stack .sticky { position: relative; }
+.is-winter .timeline .sticky::before,
+.is-winter .offering .stack .sticky::before {
+  content: "";
+  position: absolute;
+  inset: -0.45rem -3px auto;
+  height: 0.85rem;
+  background: var(--snow-cap) no-repeat center / 100% 100%;
+  filter: drop-shadow(0 1px 1px rgb(40 50 70 / 0.22));
+  pointer-events: none;
+}
+.em-snow { fill: #fff; filter: drop-shadow(0 1px 0.6px rgb(40 50 70 / 0.25)); }
+
+/* The quote band as a winter night, with snow falling and a drift at the bottom */
+.winter-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-block: 0;
+  background: radial-gradient(120% 100% at 50% 0%, #26385a 0%, #141d2f 62%, #0f1625 100%);
+  color: #f1ede6;
+}
+.winter-band blockquote { padding-bottom: calc(clamp(3rem, 7vw, 5rem) + clamp(0.75rem, 2.5vw, 2rem)); }
+.winter-band blockquote p::before,
+.winter-band blockquote p::after { color: #ff9f5f; }
+.winter-band footer { color: #aab4c3; }
+.winter-band::before,
+.winter-band::after {
+  content: "";
+  position: absolute;
+  inset: -180px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 1.3px at 12px 24px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1px at 70px 92px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1.5px at 131px 38px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1.1px at 161px 150px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1px at 38px 141px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1.3px at 101px 170px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 0.9px at 150px 101px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1.2px at 22px 80px, rgb(255 255 255 / 0.75) 55%, transparent),
+    radial-gradient(circle 1px at 92px 12px, rgb(255 255 255 / 0.75) 55%, transparent);
+  background-size: 180px 180px;
+  animation: snowfall 16s linear infinite;
+}
+.winter-band::after {
+  inset: -260px 0 0;
+  background-image:
+    radial-gradient(circle 2.4px at 30px 60px, rgb(255 255 255 / 0.9) 55%, transparent),
+    radial-gradient(circle 2px at 150px 20px, rgb(255 255 255 / 0.9) 55%, transparent),
+    radial-gradient(circle 2.6px at 210px 140px, rgb(255 255 255 / 0.9) 55%, transparent),
+    radial-gradient(circle 2.1px at 90px 200px, rgb(255 255 255 / 0.9) 55%, transparent),
+    radial-gradient(circle 1.9px at 240px 240px, rgb(255 255 255 / 0.9) 55%, transparent),
+    radial-gradient(circle 2.2px at 10px 220px, rgb(255 255 255 / 0.9) 55%, transparent);
+  background-size: 260px 260px;
+  animation-duration: 10s;
+  --fall: 260px;
+}
+@keyframes snowfall { to { transform: translateY(var(--fall, 180px)); } }
+.drift {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: clamp(24px, 4.5vw, 64px);
+  display: block;
+}
+.drift-back { fill: color-mix(in srgb, var(--bg) 80%, #5f7aa3); }
+.drift-front { fill: var(--bg); }
+/* moonlight on the edge of the snow, which carries it in dark mode */
+.drift-edge { fill: none; stroke: rgb(226 233 243 / 0.55); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--line);

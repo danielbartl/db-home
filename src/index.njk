@@ -1,11 +1,17 @@
 ---
 layout: layouts/base.njk
-bodyClass: is-home
+eleventyComputed:
+  bodyClass: "is-home{% if season.winter %} is-winter{% endif %}"
 ogKicker: Independent · Munich
 ---
 {%- set posts = collections.posts | reverse %}
 {%- set latest = posts | first %}
+{%- set winter = season.winter %}
 <section class="hero">
+  {%- if winter %}
+  {#- String lights in the sticky-note colors, hung under the header from 1 Dec to 6 Jan -#}
+  <div class="garland" aria-hidden="true"><span></span><span></span></div>
+  {%- endif %}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Independent · {{ site.location }}</p>
@@ -31,15 +37,37 @@ ogKicker: Independent · Munich
   </div>
 
   <div class="wrap">
+    {#- `winter` is the line shown from 1 Dec to 6 Jan -#}
+    {%- set steps = [
+      { label: "Discovered", text: "Understand the problem and the people who have it.", winter: "Read every wish list, then ask what they really need." },
+      { label: "Delivered", text: "Ship thin, vertical, user‑centric slices.", winter: "Thin, vertical slices, one chimney at a time." },
+      { label: "Operated", text: "You build it, you run it, you learn from it.", winter: "You build it, you run it, even on Christmas Eve." },
+      { label: "Learned", text: "Then start again, a bit wiser.", winter: "Retro over Lebkuchen, then into " + season.newYear + " a bit wiser." }
+    ] %}
     <ol class="timeline" aria-label="How I think about product work">
-      <li><span class="sticky sticky-orange">Discovered</span><small>Understand the problem and the people who have it.</small></li>
-      <li><span class="sticky sticky-orange">Delivered</span><small>Ship thin, vertical, user‑centric slices.</small></li>
-      <li><span class="sticky sticky-orange">Operated</span><small>You build it, you run it, you learn from it.</small></li>
-      <li><span class="sticky sticky-green">Learned</span><small>Then start again, a bit wiser.</small></li>
+      {%- for step in steps %}
+      <li><span class="sticky {{ 'sticky-green' if loop.last else 'sticky-orange' }}">{{ step.label }}</span><small>{{ step.winter if winter else step.text }}</small></li>
+      {%- endfor %}
     </ol>
   </div>
 </section>
 
+{%- if winter %}
+<section class="quote-band winter-band">
+  <div class="wrap">
+    <blockquote>
+      <p>Good presents are discovered, not estimated.</p>
+      <footer>— Frohe Weihnachten and a happy {{ season.newYear }}</footer>
+    </blockquote>
+  </div>
+  {#- A snowdrift in the page color, so the night sky ends in snow -#}
+  <svg class="drift" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+    <path class="drift-back" d="M0 48V26C160 10 300 30 470 20S800 4 980 18 1300 28 1440 12V48Z"/>
+    <path class="drift-front" d="M0 48V34C140 22 260 40 420 32S700 18 880 30 1200 40 1440 26V48Z"/>
+    <path class="drift-edge" d="M0 34C140 22 260 40 420 32S700 18 880 30 1200 40 1440 26"/>
+  </svg>
+</section>
+{%- else %}
 <section class="quote-band">
   <div class="wrap">
     <blockquote>
@@ -48,6 +76,7 @@ ogKicker: Independent · Munich
     </blockquote>
   </div>
 </section>
+{%- endif %}
 
 {% include "fullstack4j.njk" %}
 
@@ -58,7 +87,8 @@ ogKicker: Independent · Munich
   <p class="lede">Open-source tools for full-stack Java on Spring Boot.</p>
 
   {%- set projectGroups = [
-    { id: "fullstack4j", label: "The fullstack4j toolbox", url: site.fullstack4j, text: "server-side rendered UIs in Apache Wicket" },
+    { id: "fullstack4j", label: "The fullstack4j toolbox", url: site.fullstack4j, text: "from a first sketch to a tested business component" },
+    { id: "wicket", label: "Apache Wicket", text: "server-rendered pages, components and tests" },
     { id: "mongodb", label: "MongoDB batch tools", text: "for batch jobs that write to MongoDB" }
   ] %}
   {%- for group in projectGroups %}

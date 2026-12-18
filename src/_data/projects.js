@@ -2,7 +2,7 @@
 export default [
   {
     name: "Wicket Oat",
-    group: "fullstack4j",
+    group: "wicket",
     kicker: "Apache Wicket × Oat",
     url: "https://wicket-oat.dev",
     description:
@@ -10,11 +10,11 @@ export default [
   },
   {
     name: "Wicket Spring Boot Starter",
-    group: "fullstack4j",
+    group: "wicket",
     kicker: "Apache Wicket × Spring Boot",
     url: "https://danielbartl.github.io/wicket-spring-boot-starter/",
     description:
-      "Apache Wicket 10 on Spring Boot 4 with a single dependency: the Wicket filter is auto-registered, @SpringBean injection just works, and configuration lives in application.properties.",
+      "Run Apache Wicket 11 on Spring Boot 4 with one dependency. The starter registers the Wicket filter and wires up @SpringBean injection. Its test starter lets you run page tests without a servlet container.",
   },
   {
     name: "fullstack4j start",
@@ -22,7 +22,7 @@ export default [
     kicker: "start.fullstack4j.dev",
     url: "https://start.fullstack4j.dev",
     description:
-      "start.spring.io with Apache Wicket and the whole fullstack4j stack. A fork of the Spring Initializr that offers everything upstream does, plus Wicket through its Spring Boot starter and a fullstack4j entry for the two fullstack4j starters, with Maven as the default build.",
+      "A fork of Spring Initializr for Wicket and fullstack4j. Choose MongoDB or PostgreSQL with JPA. Add Wicket Oat or Shadwick if you like. The generated project includes a start page, page tests and architecture checks.",
   },
   {
     name: "ditto",
@@ -43,14 +43,14 @@ export default [
   {
     name: "fullstack4j Spring Boot Starter",
     group: "fullstack4j",
-    kicker: "fullstack4j × Spring Boot",
+    kicker: "fullstack4j 0.8.0",
     url: "https://danielbartl.github.io/fullstack4j-spring-boot-starter/",
     description:
-      "The whole fullstack4j stack in two dependencies: Apache Wicket with Wicket Oat, Spring Modulith and MongoDB at versions that work together, plus a test starter with a MongoDB replica set from Testcontainers.",
+      "Apache Wicket 11 and Spring Modulith on Spring Boot 4.2 and Java 25 or later. The BOM pins compatible versions of the add-ons. The test starter checks that each business component keeps its internals private.",
   },
   {
     name: "wicket-testkit",
-    group: "fullstack4j",
+    group: "wicket",
     kicker: "Apache Wicket × WicketTester",
     url: "https://danielbartl.github.io/wicket-testkit/",
     description:
@@ -58,10 +58,18 @@ export default [
   },
   {
     name: "Shadwick",
-    group: "fullstack4j",
+    group: "wicket",
     kicker: "Apache Wicket × shadcn/ui",
     url: "https://shadwick.dev",
     description:
       "Good-looking UI, pure Wicket. Server-rendered components for Apache Wicket 11 inspired by shadcn/ui, with nine skins in light and dark, Lucide icons and nine languages. The CSS ships in the jar, so there is no Node or frontend build.",
+  },
+  {
+    name: "fullstack4j skill",
+    group: "fullstack4j",
+    kicker: "AI coding agents",
+    url: "https://github.com/danielbartl/fullstack4j-skill",
+    description:
+      "Guides your coding agent from clickable sketches through the spec, tests and code. It can also generate a system document from briefs, specs, test results and screenshots, so you can see what’s still missing.",
   },
 ];

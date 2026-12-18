@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # the home page's winter look starts on 1 December and ends on 7 January (src/_data/season.js)
+    - cron: "10 0 1 12 *"
+    - cron: "10 0 7 1 *"
   workflow_dispatch:
 
 permissions:
