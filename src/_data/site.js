@@ -3,9 +3,9 @@ export default {
   url: "https://danielbartl.com",
   lang: "en",
   author: "Daniel Bartl",
-  tagline: "Software engineer & agile enthusiast",
+  tagline: "Product developer & consultant",
   description:
-    "Software engineer and agile enthusiast from Munich. Passionate about product discovery, delivery & operations. Lifelong learner.",
+    "Product developer and consultant from Munich. Passionate about product discovery, delivery & operations. Lifelong learner.",
   email: "hello@danielbartl.com",
   // Impressum and Datenschutz
   street: "Berduxstr. 49",
