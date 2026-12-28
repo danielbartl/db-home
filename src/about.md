@@ -38,6 +38,8 @@ Since the beginning of 2024, I have been working as an independent agile practit
 
 At allwerker, I lead [fullstack4j]({{ site.fullstack4j }}), an open-source Java stack for business applications. The idea goes back to my note on [going full-stack](/fullstack/). If the same two or three people can take a feature all the way from the button to the database, they can try it out with users sooner. My colleagues and I [help companies set up, staff and coach these teams]({{ site.fullstack4j }}/work-with-us.html). We work in cycles inspired by Shape Up.
 
+I am also building a product of my own: [Tacheles]({{ tacheles.en.url }}). It shows product teams which features their customers actually use, so they can decide what to keep, fix or cut. I am responsible for all of it, from what it should do to the design, the code, running it and the price. I am currently looking for the first pilot customers. You can [try the demo]({{ tacheles.demoUrl }}).
+
 Since 2010, I have also been organizing the [Lightweight Java User Group]({{ site.ljug }}) in Munich.
 
 With [fullstack4j start]({{ projects[2].url }}), my fork of [Spring Initializr](https://start.spring.io), you can generate a project with the [fullstack4j Spring Boot Starter]({{ projects[5].url }}). It brings Apache Wicket 11 and Spring Modulith together on Spring Boot 4.2 and Java 25 or later. You choose MongoDB or PostgreSQL with JPA. For the UI, you can add [Wicket Oat]({{ projects[0].url }}), based on the [Oat](https://oat.ink/) CSS library, or [Shadwick]({{ projects[7].url }}), inspired by [shadcn/ui](https://ui.shadcn.com).

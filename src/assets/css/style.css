@@ -534,6 +534,14 @@ p { text-wrap: pretty; }
   align-items: center;
 }
 
+/* Tacheles card */
+.projects .offering { margin-top: 2rem; }
+.offering .role { margin: 1rem 0 0; max-width: 48rem; color: var(--text-soft); }
+.product-shot { margin: 0; }
+.product-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.product-shot figcaption { margin-top: 0.6rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; }
+.engagements-section { padding-top: 0; }
+
 /* One slice on an Event Modeling board, next to the pitch */
 .slice-board { margin: 0; }
 .slice-board svg { display: block; width: 100%; height: auto; color: var(--muted); }
@@ -968,7 +976,8 @@ p { text-wrap: pretty; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
   .offering { grid-template-columns: 1fr; }
-  .slice-board { max-width: 21rem; width: 100%; justify-self: center; }
+  .slice-board,
+  .product-shot { max-width: 21rem; width: 100%; justify-self: center; }
   .portrait { justify-self: center; max-width: 19rem; order: -1; }
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .timeline li:nth-child(2)::after { display: none; }

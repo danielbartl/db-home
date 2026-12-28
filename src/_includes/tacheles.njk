@@ -1,0 +1,18 @@
+{#- The Tacheles card; text lives in src/_data/tacheles.js. -#}
+{%- set p = tacheles[lang or "en"] %}
+<div class="offering" id="tacheles">
+  <div class="offering-copy">
+    <p class="meta">{{ p.kicker }}</p>
+    <h3>{{ p.title }}</h3>
+    <p class="pitch">{{ p.text }}</p>
+    <p class="role">{{ p.role }}</p>
+    <div class="actions">
+      <a class="button primary" href="{{ p.url }}">{{ p.visit }}</a>
+      <a class="button" href="{{ tacheles.demoUrl }}" hreflang="en">{{ p.demo }}</a>
+    </div>
+  </div>
+  <figure class="product-shot">
+    <img src="/assets/img/tacheles-goal.webp" alt="{{ p.imageAlt }}" width="784" height="1158" loading="lazy">
+    <figcaption>{{ p.caption }}</figcaption>
+  </figure>
+</div>
