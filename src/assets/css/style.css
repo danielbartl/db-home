@@ -535,10 +535,13 @@ p { text-wrap: pretty; }
 }
 
 /* Tacheles card */
+.offering.tacheles { grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem); }
 .projects .offering { margin-top: 2rem; }
 .offering .role { margin: 1rem 0 0; max-width: 48rem; color: var(--text-soft); }
 .product-shot { margin: 0; }
 .product-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.product-shot a { display: block; border-radius: 10px; }
+.product-shot a:hover img { border-color: var(--muted); }
 .product-shot figcaption { margin-top: 0.6rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; }
 .engagements-section { padding-top: 0; }
 
@@ -975,7 +978,8 @@ p { text-wrap: pretty; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .offering { grid-template-columns: 1fr; }
+  .offering, .offering.tacheles { grid-template-columns: 1fr; }
+  .tacheles .product-shot { width: 100%; max-width: 26rem; }
   .slice-board,
   .product-shot { max-width: 21rem; width: 100%; justify-self: center; }
   .portrait { justify-self: center; max-width: 19rem; order: -1; }

@@ -12,8 +12,9 @@ export default {
       "I’m responsible for the whole product: what it should do, how it looks, the code, running it and the price. It’s built with fullstack4j.",
     visit: "See Tacheles",
     demo: "Try the demo",
-    imageAlt: "A goal in Tacheles: 80 customers in 8 weeks for abandoned cart emails. The curve passes the goal on 11 November and ends at 97 customers.",
-    caption: "Did the feature reach its goal? Sample data.",
+    image: "tacheles-shops-en.webp",
+    imageAlt: "Which shop do you call today? Actions in the last 4 weeks and in the 4 weeks before: Bergmann Outdoor 2,019 after 1,977, Blanda Flowers 134 after 390, Effertz Books 94 after 69.",
+    caption: "Answer it in the demo. Sample data.",
   },
 
   de: {
@@ -27,8 +28,9 @@ export default {
       "Ich verantworte das ganze Produkt: was es können soll, wie es aussieht, den Code, den Betrieb und den Preis. Gebaut ist es mit fullstack4j.",
     visit: "Tacheles ansehen",
     demo: "Demo ausprobieren (engl.)",
-    imageAlt: "Ein Ziel in Tacheles: 80 Kunden in 8 Wochen für E-Mails zu abgebrochenen Einkäufen. Die Kurve erreicht das Ziel am 11. November und endet bei 97 Kunden.",
-    caption: "Hat das Feature sein Ziel erreicht? Beispieldaten.",
+    image: "tacheles-shops-de.webp",
+    imageAlt: "Welchen Shop rufen Sie heute an? Aktionen in den letzten 4 Wochen und in den 4 Wochen davor: Bergmann Outdoor 2.019 nach 1.977, Blanda Flowers 134 nach 390, Effertz Books 94 nach 69.",
+    caption: "In der Demo beantworten. Beispieldaten.",
   },
 
   demoUrl: "https://demo.tacheleshq.com",
