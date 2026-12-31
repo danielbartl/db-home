@@ -39,7 +39,9 @@ src/
   _data/season.js         winter look of the home page, 1 Dec – 6 Jan (preview: SEASON=winter npm start)
   _data/fullstack4j.js    the fullstack4j offering (home and Work with me), English and German
   _data/tacheles.js       the Tacheles card (home and Work with me), English and German
+  _data/stechak.js        the stechak card (home and Work with me), English and German
   _includes/tacheles.njk  the Tacheles card, shared by home and Work with me
+  _includes/stechak.njk   the stechak card, shared by home and Work with me
   _includes/schema.njk    structured data (schema.org JSON-LD) for search engines
   _includes/fullstack4j.njk  the fullstack4j section, shared by home and Work with me
   index.njk               home page

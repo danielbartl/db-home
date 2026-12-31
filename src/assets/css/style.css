@@ -534,8 +534,9 @@ p { text-wrap: pretty; }
   align-items: center;
 }
 
-/* Tacheles card */
-.offering.tacheles { grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem); }
+/* Tacheles and stechak cards */
+.offering.product + .offering.product { margin-top: 2rem; }
+.offering.product { grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem); }
 .projects .offering { margin-top: 2rem; }
 .offering .role { margin: 1rem 0 0; max-width: 48rem; color: var(--text-soft); }
 .product-shot { margin: 0; }
@@ -978,8 +979,8 @@ p { text-wrap: pretty; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .offering, .offering.tacheles { grid-template-columns: 1fr; }
-  .tacheles .product-shot { width: 100%; max-width: 26rem; }
+  .offering, .offering.product { grid-template-columns: 1fr; }
+  .product .product-shot { width: 100%; max-width: 26rem; }
   .slice-board,
   .product-shot { max-width: 21rem; width: 100%; justify-self: center; }
   .portrait { justify-self: center; max-width: 19rem; order: -1; }

@@ -1,0 +1,18 @@
+{#- The stechak card; text lives in src/_data/stechak.js. -#}
+{%- set p = stechak[lang or "en"] %}
+<div class="offering product" id="stechak">
+  <div class="offering-copy">
+    <p class="meta">{{ p.kicker }}</p>
+    <h3>{{ p.title }}</h3>
+    <p class="pitch">{{ p.text }}</p>
+    <p class="role">{{ p.role }}</p>
+    <div class="actions">
+      <a class="button primary" href="{{ stechak.url }}" hreflang="en">{{ p.visit }}</a>
+      <a class="button" href="{{ stechak.libraryUrl }}" hreflang="en">{{ p.library }}</a>
+    </div>
+  </div>
+  <figure class="product-shot">
+    <a href="{{ stechak.storyUrl }}" hreflang="en"><img src="/assets/img/{{ p.image }}" alt="{{ p.imageAlt }}" width="1248" height="1458" loading="lazy"></a>
+    <figcaption>{{ p.caption }}</figcaption>
+  </figure>
+</div>

@@ -3,7 +3,7 @@
 export default {
   en: {
     url: "https://tacheleshq.com",
-    heading: "My own product",
+    heading: "My own products",
     kicker: "Looking for pilot customers",
     title: "Tacheles shows which features your customers actually use.",
     text:
@@ -19,7 +19,7 @@ export default {
 
   de: {
     url: "https://tacheleshq.com/de/",
-    heading: "Mein eigenes Produkt",
+    heading: "Meine eigenen Produkte",
     kicker: "Pilotkunden gesucht",
     title: "Tacheles zeigt, welche Features Ihre Kunden wirklich nutzen.",
     text:
